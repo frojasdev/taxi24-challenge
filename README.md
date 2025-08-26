@@ -97,6 +97,17 @@ npx prisma generate
 npx prisma db seed
 ```
 
+### 7. Abrir Prisma Studio (Opcional)
+```bash
+# Abrir interfaz web para gestionar la base de datos
+npx prisma studio
+```
+**Prisma Studio** se abrirá en el navegador (http://localhost:5555) donde se puede:
+- Ver todas las tablas y datos
+- Editar registros directamente
+- Filtrar y buscar información
+- Ver relaciones entre entidades
+
 ## 🚀 Ejecutar la aplicación
 
 ### Desarrollo
@@ -134,6 +145,7 @@ taxi24-challenge/
 ├── .env                     # Variables de entorno
 ├── package.json             # Dependencias del proyecto
 ├── Taxi24.postman_collection.json  # Colección de Postman para pruebas
+├── docker-compose.yml       # Configuración de PostgreSQL con Docker
 └── README.md                # Este archivo
 ```
 
@@ -146,4 +158,7 @@ npx prisma generate
 
 # Resetear base de datos (Borra todos los datos y vuelvo a insertar el seed)
 npx prisma migrate reset
+
+# Abrir Prisma Studio para inspeccionar datos
+npx prisma studio
 ```

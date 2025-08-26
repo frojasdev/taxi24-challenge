@@ -1,0 +1,321 @@
+{
+  "info": {
+    "name": "Taxi24 API - Colección de Pruebas",
+    "description": "Colección completa para probar todos los endpoints de la API Taxi24",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "0.0.1"
+  },
+  "item": [
+    {
+      "name": "🚗 Conductores",
+      "description": "Endpoints para gestión de conductores",
+      "item": [
+        {
+          "name": "GET - Obtener todos los conductores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers",
+              "host": ["{{base_url}}"],
+              "path": ["drivers"]
+            },
+            "description": "Obtiene la lista completa de todos los conductores registrados"
+          }
+        },
+        {
+          "name": "GET - Conductores disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/available",
+              "host": ["{{base_url}}"],
+              "path": ["drivers", "available"]
+            },
+            "description": "Obtiene solo los conductores que están activos y disponibles"
+          }
+        },
+        {
+          "name": "GET - Conductores en radio específico",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/nearby?lat=-35.4264&lng=-71.6554&radius=3",
+              "host": ["{{base_url}}"],
+              "path": ["drivers", "nearby"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "-35.4264",
+                  "description": "Latitud del punto de referencia (centro de Talca)"
+                },
+                {
+                  "key": "lng",
+                  "value": "-71.6554",
+                  "description": "Longitud del punto de referencia (centro de Talca)"
+                },
+                {
+                  "key": "radius",
+                  "value": "3",
+                  "description": "Radio de búsqueda en kilómetros"
+                }
+              ]
+            },
+            "description": "Busca conductores disponibles en un radio específico desde un punto dado"
+          }
+        },
+        {
+          "name": "GET - Conductor por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drivers/{{driver_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["drivers", "{{driver_id}}"]
+            },
+            "description": "Obtiene la información de un conductor específico por su ID"
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 Pasajeros",
+      "description": "Endpoints para gestión de pasajeros",
+      "item": [
+        {
+          "name": "GET - Obtener todos los pasajeros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/passengers",
+              "host": ["{{base_url}}"],
+              "path": ["passengers"]
+            },
+            "description": "Obtiene la lista completa de todos los pasajeros registrados"
+          }
+        },
+        {
+          "name": "GET - Pasajero por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/passengers/{{passenger_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["passengers", "{{passenger_id}}"]
+            },
+            "description": "Obtiene la información de un pasajero específico por su ID"
+          }
+        },
+        {
+          "name": "GET - Conductores más cercanos para pasajero",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/passengers/{{passenger_id}}/nearest-drivers?lat=-35.4264&lng=-71.6554&limit=3",
+              "host": ["{{base_url}}"],
+              "path": ["passengers", "{{passenger_id}}", "nearest-drivers"],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "-35.4264",
+                  "description": "Latitud de la ubicación del pasajero"
+                },
+                {
+                  "key": "lng",
+                  "value": "-71.6554",
+                  "description": "Longitud de la ubicación del pasajero"
+                },
+                {
+                  "key": "limit",
+                  "value": "3",
+                  "description": "Número máximo de conductores a retornar (1-100)"
+                }
+              ]
+            },
+            "description": "Encuentra los conductores más cercanos a la ubicación especificada del pasajero"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🚕 Viajes",
+      "description": "Endpoints para gestión de viajes",
+      "item": [
+        {
+          "name": "POST - Crear nuevo viaje",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pickupLat\": -35.4264,\n  \"pickupLng\": -71.6554,\n  \"dropoffLat\": -35.4300,\n  \"dropoffLng\": -71.6500,\n  \"passengerId\": \"{{passenger_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/trips",
+              "host": ["{{base_url}}"],
+              "path": ["trips"]
+            },
+            "description": "Crea un nuevo viaje y asigna automáticamente un conductor disponible. La distancia y tarifa se calculan automáticamente."
+          }
+        },
+        {
+          "name": "GET - Viajes activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/trips/active",
+              "host": ["{{base_url}}"],
+              "path": ["trips", "active"]
+            },
+            "description": "Obtiene todos los viajes que están en estado PENDING, ASSIGNED o IN_PROGRESS"
+          }
+        },
+        {
+          "name": "PUT - Completar viaje",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/trips/{{trip_id}}/complete",
+              "host": ["{{base_url}}"],
+              "path": ["trips", "{{trip_id}}", "complete"]
+            },
+            "description": "Marca un viaje como completado. El viaje debe estar en estado ASSIGNED o IN_PROGRESS"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧾 Facturas",
+      "description": "Endpoints para gestión de facturas",
+      "item": [
+        {
+          "name": "POST - Generar factura",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tripId\": \"{{trip_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/trips",
+              "host": ["{{base_url}}"],
+              "path": ["invoices", "generate"]
+            },
+            "description": "Genera una factura para un viaje completado. Calcula automáticamente impuestos y total"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏠 API Info",
+      "description": "Información general de la API",
+      "item": [
+        {
+          "name": "GET - Información de la API",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "Obtiene información general de la API, versión y endpoints disponibles"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string",
+      "description": "URL base de la API (cambiar según el entorno)"
+    },
+    {
+      "key": "driver_id",
+      "value": "cmes3bwvd00017y6w2r4bgqs7",
+      "type": "string",
+      "description": "ID de ejemplo de un conductor (CUID)"
+    },
+    {
+      "key": "passenger_id",
+      "value": "cmes3bwvd00017y6w2r4bgqs8",
+      "type": "string",
+      "description": "ID de ejemplo de un pasajero (CUID)"
+    },
+    {
+      "key": "trip_id",
+      "value": "cmes3bwvd00017y6w2r4bgqs9",
+      "type": "string",
+      "description": "ID de ejemplo de un viaje (CUID)"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Log de la petición",
+          "console.log('🌐 Ejecutando: ' + pm.request.method + ' ' + pm.request.url);"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Tests básicos de respuesta",
+          "pm.test('Status code is 200 or 201', function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+          "});",
+          "",
+          "pm.test('Response has data property', function () {",
+          "    const response = pm.response.json();",
+          "    pm.expect(response).to.have.property('data');",
+          "});",
+          "",
+          "pm.test('Response has message property', function () {",
+          "    const response = pm.response.json();",
+          "    pm.expect(response).to.have.property('message');",
+          "});",
+          "",
+          "// Log de la respuesta",
+          "console.log('✅ Respuesta exitosa:', pm.response.json());"
+        ]
+      }
+    }
+  ]
+}
